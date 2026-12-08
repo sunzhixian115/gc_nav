@@ -1,0 +1,42 @@
+lio_odom_bridge:
+  ros__parameters:
+    lio_odom_topic: /Odometry      # FAST-LIO (Ericsii) 的里程计话题
+    odom_topic: /odom
+    map_frame: map
+    odom_frame: odom
+    base_frame: base_link
+    lio_frame: camera_init         # FAST-LIO 的世界系 = 开机时 IMU 的位姿
+
+    # 开机位姿（map 系）：右下角启停区中心，车头朝正上方 (+y)
+    start_x: 2.25
+    start_y: 0.15
+    start_yaw: 1.5707963
+
+    # 车体中心(地面) -> Mid360 内部 IMU 的外参。雷达位置未定，以下为占位值
+    # 平移 m，旋转 rad（roll, pitch, yaw；pitch>0 表示向下俯）
+    base_to_imu_xyz: [0.08, 0.0, 0.30]
+    base_to_imu_rpy: [0.0, 0.35, 0.0]
+
+    twist_lpf_alpha: 0.5           # 速度低通，1.0 = 不滤波
+    jump_warn_dist: 0.3            # 相邻两帧位移超过此值打警告
+
+fake_lio:
+  ros__parameters:
+    rate: 10.0                     # Mid360 帧率
+    cmd_timeout: 0.3
+    vel_tau: 0.05                  # 底盘速度一阶响应时间常数 s
+    pos_noise: 0.002               # 位置噪声 m（1σ）
+    yaw_noise: 0.002               # 航向噪声 rad（1σ）
+    # 必须与 lio_odom_bridge 一致
+    base_to_imu_xyz: [0.08, 0.0, 0.30]
+    base_to_imu_rpy: [0.0, 0.35, 0.0]
+
+chassis_serial:
+  ros__parameters:
+    port: /dev/ttyUSB0             # 导航<->电控串口；测试时 launch 里改成 /tmp/carry_mcu
+    baud: 115200
+    send_rate: 50.0
+    cmd_timeout: 0.2               # /cmd_vel 超时后发零速
+    mcu_timeout: 0.3               # 电控无数据超过此时间 link_ok=false
+    max_linear: 1.0                # 限幅 m/s
+    max_angular: 3.0               # 限幅 rad/s

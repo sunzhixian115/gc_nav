@@ -1,0 +1,23 @@
+# ROS 2 build artifacts
+/build/
+/install/
+/log/
+/tmp/
+
+# Local archives & IDE files
+*.zip
+*.tar.gz
+.vscode/
+.marscode/
+__pycache__/
+*.pyc
+*.pyo
+
+# Large upstream demo media in fast_lio_ros2
+src/fast_lio_ros2/doc/*.gif
+src/fast_lio_ros2/doc/*.pdf
+
+# Runtime point clouds / bags
+*.pcd
+*.bag
+*.db3

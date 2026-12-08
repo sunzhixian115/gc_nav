@@ -1,0 +1,6 @@
+The competition_field and cylinder_obstacle SDF models and the R1–R13 slot
+positions were adapted from cjh1230/gongchuang-gazebo-field-2027
+(gongchuang_gazebo_world), licensed under Apache-2.0. The slot positions are
+reference-image estimates, not surveyed official positions. The SDF models
+are used with the local Gazebo Fortress world; only the simulation's flat
+field and obstacle geometries are derived from the upstream models.

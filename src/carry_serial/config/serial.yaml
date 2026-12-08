@@ -1,0 +1,8 @@
+chassis_serial:
+  ros__parameters:
+    baud: 115200
+    send_rate: 50.0
+    cmd_timeout: 0.2
+    mcu_timeout: 0.3
+    max_linear: 1.0
+    max_angular: 3.0
